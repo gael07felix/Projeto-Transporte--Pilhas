@@ -1,0 +1,48 @@
+classDiagram
+    class Veiculo {
+        +int Numero
+        +int Capacidade
+    }
+    class Garagem {
+        -Stack~Veiculo~ veiculos
+        +int Id
+        +string Nome
+        +int Quantidade
+        +int PotencialTransporte
+        +Estacionar(Veiculo)
+        +RetirarVeiculo() Veiculo
+        +ProximoVeiculo() Veiculo
+        +ListarVeiculos() Veiculo[]
+        +Limpar()
+    }
+    class Viagem {
+        +Veiculo Veiculo
+        +Garagem Origem
+        +Garagem Destino
+        +int Passageiros
+        +DateTime DataHora
+    }
+    class Transporte {
+        -List~Veiculo~ veiculos
+        -List~Garagem~ garagens
+        -List~Viagem~ viagens
+        +bool JornadaAtiva
+        +CadastrarVeiculo(int, int)
+        +CadastrarGaragem(string)
+        +BuscarGaragem(int) Garagem
+        +IniciarJornada()
+        +EncerrarJornada()
+        +LiberarViagem(int, int) Viagem
+        +ConsultarViagens(int, int) List~Viagem~
+    }
+    class Program {
+        +Main()$
+    }
+    Program ..> Transporte
+    Transporte "1" o-- "0..*" Veiculo
+    Transporte "1" o-- "2..*" Garagem
+    Transporte "1" *-- "0..*" Viagem
+    Garagem "0..1" o-- "0..*" Veiculo : pilha
+    Viagem "0..*" --> "1" Veiculo
+    Viagem "0..*" --> "1" Garagem : origem
+    Viagem "0..*" --> "1" Garagem : destino
